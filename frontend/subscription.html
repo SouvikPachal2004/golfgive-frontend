@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Choose your GolfGive subscription plan">
+    <title>Subscription Plans | GolfGive</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/subscription.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23667eea'%3E%3Cpath d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z'/%3E%3C/svg%3E">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <a href="index.html" class="nav-logo">
+                <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="20" cy="20" r="18" stroke="url(#subGrad)" stroke-width="3"/>
+                    <path d="M20 8C13.373 8 8 13.373 8 20s5.373 12 12 12 12-5.373 12-12S26.627 8 20 8zm0 2c5.514 0 10 4.486 10 10s-4.486 10-10 10-10-4.486-10-10 4.486-10 10-10z" fill="url(#subGrad)"/>
+                    <circle cx="20" cy="16" r="3" fill="url(#subGrad)"/>
+                    <path d="M17 22h6v2h-6z" fill="url(#subGrad)"/>
+                    <defs>
+                        <linearGradient id="subGrad" x1="0" y1="0" x2="40" y2="40">
+                            <stop offset="0%" stop-color="#667eea"/>
+                            <stop offset="100%" stop-color="#764ba2"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <span>GolfGive</span>
+            </a>
+            
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="login.html" class="btn btn-ghost">Logout</a></li>
+            </ul>
+            
+            <div class="nav-actions">
+                <a href="dashboard.html" class="btn btn-secondary">Dashboard</a>
+            </div>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Subscription Section -->
+    <section class="subscription-section">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <span class="section-badge">Choose Your Plan</span>
+                <h1 class="section-title">Select Your Subscription</h1>
+                <p class="section-subtitle">
+                    Join thousands of golfers competing for prizes while supporting charity.
+                    Cancel anytime.
+                </p>
+            </div>
+            
+            <!-- Plan Toggle -->
+            <div class="plan-toggle animate-on-scroll">
+                <span class="toggle-label active" id="monthlyLabel">Monthly</span>
+                <button class="toggle-switch" id="planToggle">
+                    <span class="toggle-slider"></span>
+                </button>
+                <span class="toggle-label" id="yearlyLabel">
+                    Yearly
+                    <span class="save-badge">Save 20%</span>
+                </span>
+            </div>
+            
+            <!-- Pricing Cards -->
+            <div class="pricing-grid">
+                <!-- Monthly Plan -->
+                <div class="pricing-card animate-on-scroll" id="monthlyCard">
+                    <div class="pricing-header">
+                        <h3 class="pricing-name">Monthly</h3>
+                        <p class="pricing-description">Perfect to get started</p>
+                    </div>
+                    <div class="pricing-price">
+                        <span class="price-currency">$</span>
+                        <span class="price-amount">19.99</span>
+                        <span class="price-period">/month</span>
+                    </div>
+                    <ul class="pricing-features">
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"/>
+                            </svg>
+                            Access to monthly prize draws
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"/>
+                            </svg>
+                            Score tracking (last 5 rounds)
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"/>
+                            </svg>
+                            Charity contribution (10%+)
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"/>
+                            </svg>
+                            Winner verification support
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"/>
+                            </svg>
+                            Email notifications
+                        </li>
+                    </ul>
+                    <button class="btn btn-secondary btn-lg w-full select-plan" data-plan="monthly" data-price="19.99">
+                        Select Monthly
+                    </button>
+                </div>
+                
+                <!-- Yearly Plan - Featured -->
+                <div class="pricing-card featured animate-on-scroll" id="yearlyCard">
+                    <div class="pricing-badge">Best Value</div>
+                    <div class="pricing-header">
+                        <h3 class="pricing-name">Yearly</h3>
+                        <p class="pricing-description">Best value for committed players</p>
+                    </div>
+                    <div class="pricing-price">
+                        <span class="price-currency">$</span>
+                        <span class="price-amount">191.90</span>
+                        <span class="price-period">/year</span>
+                    </div>
+                    <div class="price-comparison">
+                        <span class="original-price">$239.88</span>
+                        <span class="savings">Save $47.98</span>
+                    </div>
+                    <ul class="pricing-features">
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"/>
+                            </svg>
+                            Everything in Monthly
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"/>
+                            </svg>
+                            20% discount
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"/>
+                            </svg>
+                            Priority winner verification
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"/>
+                            </svg>
+                            Advanced analytics dashboard
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"/>
+                            </svg>
+                            Exclusive member events
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"/>
+                            </svg>
+                            Early access to new features
+                        </li>
+                    </ul>
+                    <button class="btn btn-primary btn-lg w-full select-plan" data-plan="yearly" data-price="191.90">
+                        Select Yearly
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Charity Contribution -->
+            <div class="charity-contribution animate-on-scroll">
+                <h3>Your Charity Contribution</h3>
+                <p>Adjust how much of your subscription goes to your chosen charity.</p>
+                
+                <div class="contribution-slider">
+                    <div class="slider-info">
+                        <span class="slider-label">Charity Contribution</span>
+                        <span class="slider-value" id="contributionValue">10%</span>
+                    </div>
+                    <input type="range" min="10" max="50" value="10" class="slider" id="contributionSlider">
+                    <div class="slider-labels">
+                        <span>10%</span>
+                        <span>50%</span>
+                    </div>
+                </div>
+                
+                <div class="contribution-breakdown">
+                    <div class="breakdown-item">
+                        <span class="breakdown-label">Prize Pool</span>
+                        <span class="breakdown-value" id="prizePoolAmount">$17.99</span>
+                    </div>
+                    <div class="breakdown-item">
+                        <span class="breakdown-label">Charity</span>
+                        <span class="breakdown-value charity-amount" id="charityAmount">$2.00</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Payment Security -->
+            <div class="payment-security animate-on-scroll">
+                <div class="security-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    </svg>
+                    <span>Secure Payment</span>
+                </div>
+                <div class="security-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
+                        <line x1="1" y1="10" x2="23" y2="10"/>
+                    </svg>
+                    <span>Stripe Protected</span>
+                </div>
+                <div class="security-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="23 4 23 10 17 10"/>
+                        <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+                    </svg>
+                    <span>Cancel Anytime</span>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Payment Modal -->
+    <div class="modal-overlay" id="paymentModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Complete Your Subscription</h3>
+                <button class="modal-close" data-modal-close>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="paymentForm">
+                    <div class="form-group">
+                        <label class="form-label">Card Number</label>
+                        <input type="text" class="form-input" placeholder="1234 5678 9012 3456" id="cardNumber" maxlength="19">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Expiry Date</label>
+                            <input type="text" class="form-input" placeholder="MM/YY" id="cardExpiry" maxlength="5">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">CVC</label>
+                            <input type="text" class="form-input" placeholder="123" id="cardCvc" maxlength="3">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Name on Card</label>
+                        <input type="text" class="form-input" placeholder="John Doe" id="cardName">
+                    </div>
+                    
+                    <div class="order-summary">
+                        <h4>Order Summary</h4>
+                        <div class="summary-row">
+                            <span>Plan</span>
+                            <span id="summaryPlan">Monthly</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Charity Contribution</span>
+                            <span id="summaryCharity">10%</span>
+                        </div>
+                        <div class="summary-row total">
+                            <span>Total</span>
+                            <span id="summaryTotal">$19.99</span>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-lg w-full">
+                        <span class="btn-text">Complete Payment</span>
+                        <span class="btn-loading hidden">
+                            <div class="spinner"></div>
+                            Processing...
+                        </span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 GolfGive. All rights reserved.</p>
+                <div class="footer-legal">
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Privacy Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Scripts -->
+    <script src="js/config.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/subscription.js"></script>
+</body>
+</html>

@@ -1,0 +1,429 @@
+/* =====================================================
+   Charities Page Styles
+   ===================================================== */
+
+/* Hero Section */
+.charities-hero {
+    padding: 160px 0 80px;
+    background: linear-gradient(180deg, var(--bg-dark) 0%, var(--bg-darker) 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.charities-hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(244, 63, 94, 0.1) 0%, transparent 60%);
+}
+
+.hero-content {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto;
+    position: relative;
+}
+
+.section-badge {
+    display: inline-block;
+    padding: 8px 16px;
+    background: rgba(244, 63, 94, 0.1);
+    border: 1px solid rgba(244, 63, 94, 0.3);
+    border-radius: 50px;
+    font-size: 0.9rem;
+    color: var(--accent-rose);
+    margin-bottom: 24px;
+}
+
+.hero-content h1 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    margin-bottom: 20px;
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+}
+
+/* Impact Stats */
+.impact-stats {
+    padding: 48px 0;
+    background: var(--bg-darker);
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.stats-row {
+    display: flex;
+    justify-content: center;
+    gap: 80px;
+}
+
+.impact-stat {
+    text-align: center;
+}
+
+.impact-stat .stat-value {
+    display: block;
+    font-size: 2.5rem;
+    font-weight: 700;
+    background: var(--primary-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.impact-stat .stat-label {
+    display: block;
+    color: var(--text-muted);
+    margin-top: 8px;
+}
+
+/* Charities Directory */
+.charities-directory {
+    padding: 80px 0;
+}
+
+/* Filters Bar */
+.filters-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 48px;
+    flex-wrap: wrap;
+}
+
+.search-box {
+    position: relative;
+    width: 300px;
+}
+
+.search-box svg {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 18px;
+    color: var(--text-muted);
+}
+
+.search-box input {
+    width: 100%;
+    padding: 14px 16px 14px 48px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    color: var(--text-primary);
+    font-size: 1rem;
+}
+
+.search-box input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+.filter-tags {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.filter-tag {
+    padding: 10px 20px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: var(--transition-base);
+}
+
+.filter-tag:hover {
+    border-color: var(--primary-color);
+}
+
+.filter-tag.active {
+    background: var(--primary-gradient);
+    border-color: transparent;
+    color: white;
+}
+
+/* Featured Charity */
+.featured-charity {
+    margin-bottom: 64px;
+}
+
+.featured-label {
+    display: inline-block;
+    padding: 6px 12px;
+    background: var(--accent-gold);
+    color: #1e1b4b;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 16px;
+}
+
+.featured-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 24px;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 300px 1fr;
+}
+
+.featured-image {
+    background: linear-gradient(135deg, rgba(244, 63, 94, 0.3), rgba(102, 126, 234, 0.3));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.featured-icon {
+    font-size: 6rem;
+}
+
+.featured-content {
+    padding: 40px;
+}
+
+.featured-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 16px;
+}
+
+.featured-header h2 {
+    font-size: 1.75rem;
+    margin-bottom: 8px;
+}
+
+.charity-category {
+    display: inline-block;
+    padding: 4px 10px;
+    background: rgba(244, 63, 94, 0.1);
+    color: var(--accent-rose);
+    border-radius: 4px;
+    font-size: 0.85rem;
+}
+
+.featured-badge {
+    padding: 6px 12px;
+    background: var(--accent-gold);
+    color: #1e1b4b;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.featured-description {
+    color: var(--text-secondary);
+    margin-bottom: 24px;
+    line-height: 1.7;
+}
+
+.featured-stats {
+    display: flex;
+    gap: 48px;
+    margin-bottom: 24px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.featured-stats .stat {
+    text-align: center;
+}
+
+.featured-stats .stat-value {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--accent-green);
+}
+
+.featured-stats .stat-label {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.featured-events h4 {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+}
+
+.events-row {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+.event-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    background: var(--bg-darker);
+    border-radius: 8px;
+}
+
+.event-date {
+    padding: 4px 8px;
+    background: var(--primary-color);
+    color: white;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.event-name {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+/* Charity Grid */
+.charities-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+}
+
+.charity-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    transition: var(--transition-base);
+}
+
+.charity-card:hover {
+    border-color: var(--accent-rose);
+    transform: translateY(-4px);
+}
+
+.charity-image {
+    background: linear-gradient(135deg, rgba(244, 63, 94, 0.2), rgba(102, 126, 234, 0.2));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.charity-icon {
+    font-size: 3rem;
+}
+
+.charity-content {
+    padding: 24px;
+}
+
+.charity-content h3 {
+    font-size: 1.1rem;
+    margin-bottom: 4px;
+}
+
+.charity-content .charity-category {
+    font-size: 0.75rem;
+    margin-bottom: 8px;
+}
+
+.charity-content p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+    display: -webkit-box;
+    
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.charity-stats {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 16px;
+}
+
+.charity-stats .stat-value {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--accent-green);
+}
+
+.charity-stats .stat-label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+/* Responsive */
+@media (max-width: 968px) {
+    .stats-row {
+        gap: 40px;
+    }
+    
+    .featured-card {
+        grid-template-columns: 1fr;
+    }
+    
+    .featured-image {
+        height: 200px;
+    }
+    
+    .featured-icon {
+        font-size: 4rem;
+    }
+    
+    .featured-stats {
+        flex-wrap: wrap;
+        gap: 24px;
+    }
+    
+    .events-row {
+        flex-direction: column;
+        gap: 12px;
+    }
+    
+    .charities-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 576px) {
+    .filters-bar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .search-box {
+        width: 100%;
+    }
+    
+    .filter-tags {
+        justify-content: center;
+    }
+    
+    .stats-row {
+        flex-direction: column;
+        gap: 24px;
+    }
+    
+    .charity-card {
+        grid-template-columns: 1fr;
+    }
+    
+    .charity-image {
+        height: 120px;
+    }
+    
+    .featured-content {
+        padding: 24px;
+    }
+}

@@ -1,0 +1,490 @@
+/* =====================================================
+   Admin Dashboard Styles
+   ===================================================== */
+
+.admin-badge {
+    background: var(--accent-gold);
+    color: #1e1b4b;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.user-avatar.admin {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+}
+
+.topbar-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+/* Admin Stats Grid */
+.admin-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    margin-bottom: 32px;
+}
+
+.admin-stat-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    position: relative;
+}
+
+.admin-stat-card .stat-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.admin-stat-card .stat-icon svg {
+    width: 28px;
+    height: 28px;
+}
+
+.stat-icon.blue { background: rgba(102, 126, 234, 0.2); color: var(--primary-light); }
+.stat-icon.green { background: rgba(16, 185, 129, 0.2); color: var(--accent-green); }
+.stat-icon.rose { background: rgba(244, 63, 94, 0.2); color: var(--accent-rose); }
+.stat-icon.gold { background: rgba(245, 158, 11, 0.2); color: var(--accent-gold); }
+
+.stat-info {
+    flex: 1;
+}
+
+.stat-number {
+    display: block;
+    font-size: 1.75rem;
+    font-weight: 700;
+}
+
+.stat-trend {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.stat-trend.up { color: var(--accent-green); }
+.stat-trend.down { color: var(--accent-rose); }
+
+/* Admin Actions */
+.admin-actions {
+    margin-bottom: 32px;
+}
+
+.admin-actions h3 {
+    margin-bottom: 16px;
+}
+
+.actions-row {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.admin-action-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 24px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    color: var(--text-secondary);
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition-base);
+}
+
+.admin-action-btn:hover {
+    border-color: var(--primary-color);
+    color: var(--text-primary);
+    background: rgba(102, 126, 234, 0.1);
+}
+
+.admin-action-btn svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* Activity List */
+.activity-list {
+    margin-top: 16px;
+}
+
+.activity-item {
+    display: flex;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.activity-item:last-child {
+    border-bottom: none;
+}
+
+.activity-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.activity-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+.activity-icon.user { background: rgba(102, 126, 234, 0.2); color: var(--primary-light); }
+.activity-icon.payment { background: rgba(16, 185, 129, 0.2); color: var(--accent-green); }
+.activity-icon.winner { background: rgba(245, 158, 11, 0.2); color: var(--accent-gold); }
+.activity-icon.charity { background: rgba(244, 63, 94, 0.2); color: var(--accent-rose); }
+
+.activity-content p {
+    color: var(--text-primary);
+    margin-bottom: 4px;
+}
+
+.activity-content span {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+/* Filters Bar */
+.filters-bar {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+}
+
+.search-input {
+    flex: 1;
+    min-width: 250px;
+    position: relative;
+}
+
+.search-input svg {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 18px;
+    color: var(--text-muted);
+}
+
+.search-input input {
+    width: 100%;
+    padding: 12px 16px 12px 48px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    color: var(--text-primary);
+}
+
+.filter-select {
+    width: 150px;
+}
+
+/* User Cell */
+.user-cell {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.user-avatar.sm {
+    width: 32px;
+    height: 32px;
+    font-size: 0.8rem;
+}
+
+/* Section Actions */
+.section-actions {
+    margin-bottom: 24px;
+}
+
+/* Draw Status Card */
+.draw-status-card {
+    margin-bottom: 24px;
+}
+
+.draw-status-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.draw-status-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+}
+
+.draw-config {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    flex: 1;
+}
+
+.config-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.config-item .label {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.config-item .value {
+    font-weight: 600;
+}
+
+.draw-actions {
+    display: flex;
+    gap: 12px;
+}
+
+/* Simulation Results */
+.simulation-results {
+    margin-bottom: 24px;
+}
+
+.results-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    margin-top: 16px;
+}
+
+.result-item {
+    text-align: center;
+}
+
+.result-item .label {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+}
+
+.result-item .value {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+/* Charities Grid */
+.charities-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.charity-manage-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.charity-manage-card .charity-image {
+    height: 120px;
+    background: linear-gradient(135deg, rgba(244, 63, 94, 0.3), rgba(102, 126, 234, 0.3));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+}
+
+.charity-manage-card .charity-content {
+    padding: 20px;
+}
+
+.charity-manage-card h4 {
+    margin-bottom: 4px;
+}
+
+.charity-cause {
+    font-size: 0.85rem;
+    color: var(--accent-rose);
+}
+
+.charity-stats-mini {
+    display: flex;
+    gap: 16px;
+    margin: 12px 0;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.charity-actions {
+    display: flex;
+    gap: 8px;
+}
+
+/* Reports Grid */
+.reports-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-bottom: 32px;
+}
+
+.report-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 24px;
+}
+
+.report-card h4 {
+    margin-bottom: 16px;
+}
+
+.chart-placeholder {
+    height: 150px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 8px;
+}
+
+/* Bar Chart */
+.bar-chart {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    height: 100%;
+    width: 100%;
+}
+
+.bar {
+    flex: 1;
+    background: var(--primary-gradient);
+    border-radius: 4px 4px 0 0;
+    transition: var(--transition-base);
+}
+
+/* Line Chart */
+.line-chart {
+    width: 100%;
+    height: 100%;
+}
+
+.line-chart svg {
+    width: 100%;
+    height: 100%;
+}
+
+/* Donut Chart */
+.donut-chart {
+    width: 120px;
+    height: 120px;
+}
+
+.donut-chart svg {
+    width: 100%;
+    height: 100%;
+}
+
+.report-stats {
+    display: flex;
+    justify-content: space-between;
+}
+
+.report-stats .label {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+}
+
+.report-stats .value {
+    font-weight: 600;
+}
+
+.report-stats .value.positive {
+    color: var(--accent-green);
+}
+
+/* Export Options */
+.export-options {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+    .admin-stats-grid,
+    .reports-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .charities-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 968px) {
+    .draw-status-content {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .draw-actions {
+        margin-top: 16px;
+    }
+    
+    .results-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 576px) {
+    .admin-stats-grid,
+    .reports-grid,
+    .charities-grid,
+    .results-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .draw-config {
+        grid-template-columns: 1fr;
+    }
+    
+    .filters-bar {
+        flex-direction: column;
+    }
+    
+    .search-input {
+        min-width: 100%;
+    }
+    
+    .filter-select {
+        width: 100%;
+    }
+}

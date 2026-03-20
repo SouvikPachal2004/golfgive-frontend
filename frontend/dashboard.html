@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="GolfGive User Dashboard - Manage your scores, subscription, and track your impact">
+    <title>Dashboard | GolfGive</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23667eea'%3E%3Cpath d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z'/%3E%3C/svg%3E">
+</head>
+<body class="dashboard-page">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <a href="index.html" class="sidebar-logo">
+                <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="20" cy="20" r="18" stroke="url(#dashGrad)" stroke-width="3"/>
+                    <path d="M20 8C13.373 8 8 13.373 8 20s5.373 12 12 12 12-5.373 12-12S26.627 8 20 8zm0 2c5.514 0 10 4.486 10 10s-4.486 10-10 10-10-4.486-10-10 4.486-10 10-10z" fill="url(#dashGrad)"/>
+                    <circle cx="20" cy="16" r="3" fill="url(#dashGrad)"/>
+                    <path d="M17 22h6v2h-6z" fill="url(#dashGrad)"/>
+                    <defs>
+                        <linearGradient id="dashGrad" x1="0" y1="0" x2="40" y2="40">
+                            <stop offset="0%" stop-color="#667eea"/>
+                            <stop offset="100%" stop-color="#764ba2"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <span>GolfGive</span>
+            </a>
+            <button class="sidebar-close" id="sidebarClose">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"/>
+                    <line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+            </button>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <a href="#overview" class="nav-item active" data-section="overview">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="7" height="7"/>
+                    <rect x="14" y="3" width="7" height="7"/>
+                    <rect x="14" y="14" width="7" height="7"/>
+                    <rect x="3" y="14" width="7" height="7"/>
+                </svg>
+                <span>Overview</span>
+            </a>
+            <a href="#scores" class="nav-item" data-section="scores">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="M12 6v6l4 2"/>
+                </svg>
+                <span>My Scores</span>
+            </a>
+            <a href="#draws" class="nav-item" data-section="draws">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="8" r="7"/>
+                    <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/>
+                </svg>
+                <span>Draws</span>
+            </a>
+            <a href="#charity" class="nav-item" data-section="charity">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                </svg>
+                <span>Charity</span>
+            </a>
+            <a href="#winnings" class="nav-item" data-section="winnings">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="12" y1="1" x2="12" y2="23"/>
+                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                </svg>
+                <span>Winnings</span>
+            </a>
+            <a href="#subscription" class="nav-item" data-section="subscription">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
+                    <line x1="1" y1="10" x2="23" y2="10"/>
+                </svg>
+                <span>Subscription</span>
+            </a>
+            <a href="#settings" class="nav-item" data-section="settings">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="3"/>
+                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                </svg>
+                <span>Settings</span>
+            </a>
+        </nav>
+        
+        <div class="sidebar-footer">
+            <a href="login.html" class="nav-item logout-btn" id="logoutBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                    <polyline points="16 17 21 12 16 7"/>
+                    <line x1="21" y1="12" x2="9" y2="12"/>
+                </svg>
+                <span>Logout</span>
+            </a>
+        </div>
+    </aside>
+    
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Top Bar -->
+        <header class="topbar">
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="3" y1="12" x2="21" y2="12"/>
+                    <line x1="3" y1="6" x2="21" y2="6"/>
+                    <line x1="3" y1="18" x2="21" y2="18"/>
+                </svg>
+            </button>
+            
+            <div class="topbar-search">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"/>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+                <input type="text" placeholder="Search...">
+            </div>
+            
+            <div class="topbar-actions">
+                <button class="notification-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                    </svg>
+                    <span class="notification-badge">3</span>
+                </button>
+                
+                <div class="user-menu">
+                    <div class="user-avatar" id="userAvatar">JD</div>
+                    <div class="user-info">
+                        <span class="user-name" id="userName">John Doe</span>
+                        <span class="user-role">Subscriber</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+        
+        <!-- Dashboard Content -->
+        <div class="dashboard-content">
+            <!-- Overview Section -->
+            <section class="dashboard-section active" id="overview">
+                <div class="section-header">
+                    <h1>Welcome back, <span id="welcomeName">John</span>!</h1>
+                    <p>Here's your golf journey at a glance</p>
+                </div>
+                
+                <!-- Stats Grid -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon subscription">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
+                                <line x1="1" y1="10" x2="23" y2="10"/>
+                            </svg>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Subscription</h3>
+                            <p class="stat-value" id="subStatus">Active</p>
+                            <span class="stat-label" id="subPlan">Monthly Plan</span>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon scores">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                                <path d="M12 6v6l4 2"/>
+                            </svg>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Scores Entered</h3>
+                            <p class="stat-value" id="scoresCount">3</p>
+                            <span class="stat-label">of 5 max</span>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon draws">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="8" r="7"/>
+                                <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/>
+                            </svg>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Draws Entered</h3>
+                            <p class="stat-value" id="drawsCount">12</p>
+                            <span class="stat-label">total participations</span>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon charity">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                            </svg>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Charity Impact</h3>
+                            <p class="stat-value" id="charityImpact">$45.50</p>
+                            <span class="stat-label">contributed</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Quick Actions -->
+                <div class="quick-actions">
+                    <h2>Quick Actions</h2>
+                    <div class="actions-grid">
+                        <button class="action-card" data-action="addScore">
+                            <div class="action-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"/>
+                                    <line x1="12" y1="8" x2="12" y2="16"/>
+                                    <line x1="8" y1="12" x2="16" y2="12"/>
+                                </svg>
+                            </div>
+                            <span>Add Score</span>
+                        </button>
+                        
+                        <button class="action-card" data-action="viewDraws">
+                            <div class="action-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="8" r="7"/>
+                                    <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/>
+                                </svg>
+                            </div>
+                            <span>View Draws</span>
+                        </button>
+                        
+                        <button class="action-card" data-action="changeCharity">
+                            <div class="action-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                                </svg>
+                            </div>
+                            <span>Change Charity</span>
+                        </button>
+                        
+                        <button class="action-card" data-action="manageSub">
+                            <div class="action-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
+                                    <line x1="1" y1="10" x2="23" y2="10"/>
+                                </svg>
+                            </div>
+                            <span>Manage Plan</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Upcoming Draw -->
+                <div class="upcoming-draw">
+                    <h2>Next Draw</h2>
+                    <div class="draw-card">
+                        <div class="draw-info">
+                            <h3>Monthly Prize Draw</h3>
+                            <p class="draw-date" id="nextDrawDate">March 31, 2026</p>
+                            <div class="draw-countdown-mini">
+                                <div class="countdown-item">
+                                    <span class="countdown-num" id="drawDays">11</span>
+                                    <span class="countdown-label">Days</span>
+                                </div>
+                                <div class="countdown-item">
+                                    <span class="countdown-num" id="drawHours">08</span>
+                                    <span class="countdown-label">Hrs</span>
+                                </div>
+                                <div class="countdown-item">
+                                    <span class="countdown-num" id="drawMins">45</span>
+                                    <span class="countdown-label">Min</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="draw-prize">
+                            <span class="prize-label">Prize Pool</span>
+                            <span class="prize-value">$45,890</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Scores Section -->
+            <section class="dashboard-section" id="scores">
+                <div class="section-header">
+                    <h1>My Scores</h1>
+                    <p>Enter and manage your golf scores (Stableford format)</p>
+                </div>
+                
+                <!-- Add Score Form -->
+                <div class="card add-score-card">
+                    <h3>Add New Score</h3>
+                    <form class="add-score-form" id="addScoreForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="scoreDate">Date Played</label>
+                                <input type="date" class="form-input" id="scoreDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="scoreValue">Score (1-45)</label>
+                                <input type="number" class="form-input" id="scoreValue" min="1" max="45" placeholder="Enter score" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="scoreCourse">Course Name (Optional)</label>
+                            <input type="text" class="form-input" id="scoreCourse" placeholder="e.g., Pebble Beach">
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                                <line x1="12" y1="8" x2="12" y2="16"/>
+                                <line x1="8" y1="12" x2="16" y2="12"/>
+                            </svg>
+                            Add Score
+                        </button>
+                    </form>
+                </div>
+                
+                <!-- Scores List -->
+                <div class="card scores-list-card">
+                    <div class="card-header">
+                        <h3>Your Recent Scores</h3>
+                        <span class="badge badge-info">Max 5 scores retained</span>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table" id="scoresTable">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Score</th>
+                                    <th>Course</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="scoresTableBody">
+                                <!-- Scores will be populated here -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="empty-state hidden" id="emptyScores">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M12 6v6l4 2"/>
+                        </svg>
+                        <p>No scores recorded yet</p>
+                        <span>Add your first score above to get started</span>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Draws Section -->
+            <section class="dashboard-section" id="draws">
+                <div class="section-header">
+                    <h1>Draw History</h1>
+                    <p>View past draws and check your participation</p>
+                </div>
+                
+                <!-- Current Draw -->
+                <div class="card current-draw-card">
+                    <div class="card-header">
+                        <h3>Current Month Draw</h3>
+                        <span class="badge badge-success">Open</span>
+                    </div>
+                    <div class="draw-details">
+                        <div class="draw-numbers">
+                            <span class="draw-label">Draw Numbers:</span>
+                            <div class="numbers-display">
+                                <span class="number-ball">?</span>
+                                <span class="number-ball">?</span>
+                                <span class="number-ball">?</span>
+                                <span class="number-ball">?</span>
+                                <span class="number-ball">?</span>
+                            </div>
+                            <span class="draw-note">Numbers will be revealed on draw date</span>
+                        </div>
+                        <div class="draw-stats">
+                            <div class="draw-stat">
+                                <span class="label">Prize Pool</span>
+                                <span class="value">$45,890</span>
+                            </div>
+                            <div class="draw-stat">
+                                <span class="label">Participants</span>
+                                <span class="value">3,245</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Past Draws -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Past Draws</h3>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Month</th>
+                                    <th>Numbers</th>
+                                    <th>Prize Pool</th>
+                                    <th>Winners</th>
+                                    <th>Your Match</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>February 2026</td>
+                                    <td>
+                                        <div class="numbers-mini">
+                                            <span>12</span><span>18</span><span>25</span><span>31</span><span>42</span>
+                                        </div>
+                                    </td>
+                                    <td>$42,150</td>
+                                    <td>5 winners</td>
+                                    <td><span class="badge badge-info">3 numbers</span></td>
+                                </tr>
+                                <tr>
+                                    <td>January 2026</td>
+                                    <td>
+                                        <div class="numbers-mini">
+                                            <span>5</span><span>14</span><span>22</span><span>33</span><span>40</span>
+                                        </div>
+                                    </td>
+                                    <td>$38,900</td>
+                                    <td>3 winners</td>
+                                    <td><span class="badge badge-warning">4 numbers</span></td>
+                                </tr>
+                                <tr>
+                                    <td>December 2025</td>
+                                    <td>
+                                        <div class="numbers-mini">
+                                            <span>7</span><span>19</span><span>28</span><span>35</span><span>44</span>
+                                        </div>
+                                    </td>
+                                    <td>$35,200</td>
+                                    <td>8 winners</td>
+                                    <td><span class="badge badge-error">No match</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Charity Section -->
+            <section class="dashboard-section" id="charity">
+                <div class="section-header">
+                    <h1>Charity Impact</h1>
+                    <p>Track your contributions and impact</p>
+                </div>
+                
+                <!-- Current Charity -->
+                <div class="card charity-card">
+                    <div class="charity-header">
+                        <div class="charity-icon">🏥</div>
+                        <div class="charity-info">
+                            <h3 id="selectedCharityName">Loading...</h3>
+                            <p id="selectedCharityCause"></p>
+                        </div>
+                        <button class="btn btn-secondary btn-sm" id="changeCharityBtn">Change</button>
+                    </div>
+                    <div class="charity-stats">
+                        <div class="charity-stat">
+                            <span class="label">Your Contribution</span>
+                            <span class="value" id="yourContribution">—</span>
+                        </div>
+                        <div class="charity-stat">
+                            <span class="label">Contribution Rate</span>
+                            <span class="value" id="contributionRate">—</span>
+                        </div>
+                        <div class="charity-stat">
+                            <span class="label">Total Raised</span>
+                            <span class="value" id="charityTotalRaised">—</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Change Charity Form -->
+                <div class="card" id="changeCharityForm" style="display:none">
+                    <h3>Change Charity</h3>
+                    <div class="form-group">
+                        <label class="form-label">Select Charity</label>
+                        <select class="form-input" id="charitySelect"></select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Contribution Rate: <span id="charityPercentDisplay">10</span>%</label>
+                        <input type="range" min="10" max="50" value="10" class="slider" id="charityPercentSlider">
+                    </div>
+                    <div style="display:flex;gap:12px;margin-top:16px">
+                        <button class="btn btn-primary" id="saveCharityBtn">Save</button>
+                        <button class="btn btn-ghost" id="cancelCharityBtn">Cancel</button>
+                    </div>
+                </div>
+                
+                <!-- Impact Timeline -->
+                <div class="card">
+                    <h3>Your Impact Timeline</h3>
+                    <div class="impact-timeline">
+                        <div class="impact-item">
+                            <div class="impact-date">March 2026</div>
+                            <div class="impact-content">
+                                <span class="impact-amount">$2.00</span>
+                                <span class="impact-desc">Contributed to Children's Health Foundation</span>
+                            </div>
+                        </div>
+                        <div class="impact-item">
+                            <div class="impact-date">February 2026</div>
+                            <div class="impact-content">
+                                <span class="impact-amount">$2.00</span>
+                                <span class="impact-desc">Contributed to Children's Health Foundation</span>
+                            </div>
+                        </div>
+                        <div class="impact-item">
+                            <div class="impact-date">January 2026</div>
+                            <div class="impact-content">
+                                <span class="impact-amount">$2.00</span>
+                                <span class="impact-desc">Contributed to Children's Health Foundation</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Winnings Section -->
+            <section class="dashboard-section" id="winnings">
+                <div class="section-header">
+                    <h1>Winnings</h1>
+                    <p>Track your prizes and payment status</p>
+                </div>
+                
+                <!-- Winnings Summary -->
+                <div class="winnings-summary">
+                    <div class="summary-card">
+                        <span class="summary-label">Total Won</span>
+                        <span class="summary-value">$350.00</span>
+                    </div>
+                    <div class="summary-card">
+                        <span class="summary-label">Pending</span>
+                        <span class="summary-value pending">$50.00</span>
+                    </div>
+                    <div class="summary-card">
+                        <span class="summary-label">Paid Out</span>
+                        <span class="summary-value success">$300.00</span>
+                    </div>
+                </div>
+                
+                <!-- Winnings List -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Winning History</h3>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Draw</th>
+                                    <th>Match</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="winningsTableBody">
+                                <!-- Populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Subscription Section -->
+            <section class="dashboard-section" id="subscription">
+                <div class="section-header">
+                    <h1>Subscription</h1>
+                    <p>Manage your subscription plan</p>
+                </div>
+                
+                <!-- Current Plan -->
+                <div class="card subscription-card">
+                    <div class="plan-header">
+                        <h3 id="currentPlanName">Monthly Plan</h3>
+                        <span class="badge badge-success" id="currentPlanStatus">Active</span>
+                    </div>
+                    <div class="plan-details">
+                        <div class="plan-detail">
+                            <span class="label">Price</span>
+                            <span class="value" id="planPrice">$19.99/month</span>
+                        </div>
+                        <div class="plan-detail">
+                            <span class="label">Started</span>
+                            <span class="value" id="planStart">March 20, 2026</span>
+                        </div>
+                        <div class="plan-detail">
+                            <span class="label">Renews On</span>
+                            <span class="value" id="planRenew">April 20, 2026</span>
+                        </div>
+                        <div class="plan-detail">
+                            <span class="label">Charity Contribution</span>
+                            <span class="value" id="planCharity">10%</span>
+                        </div>
+                    </div>
+                    <div class="plan-actions">
+                        <button class="btn btn-secondary" id="upgradePlanBtn">Upgrade Plan</button>
+                        <button class="btn btn-ghost" id="cancelPlanBtn">Cancel Subscription</button>
+                    </div>
+                </div>
+                
+                <!-- Payment History -->
+                <div class="card">
+                    <h3>Payment History</h3>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Description</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Mar 20, 2026</td>
+                                    <td>Monthly Subscription</td>
+                                    <td>$19.99</td>
+                                    <td><span class="badge badge-success">Paid</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Settings Section -->
+            <section class="dashboard-section" id="settings">
+                <div class="section-header">
+                    <h1>Settings</h1>
+                    <p>Manage your account preferences</p>
+                </div>
+                
+                <!-- Profile Settings -->
+                <div class="card">
+                    <h3>Profile Information</h3>
+                    <form class="settings-form" id="profileForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Full Name</label>
+                                <input type="text" class="form-input" id="settingsName" value="John Doe">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Email Address</label>
+                                <input type="email" class="form-input" id="settingsEmail" value="john@example.com">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Save Changes</button>
+                    </form>
+                </div>
+                
+                <!-- Notification Settings -->
+                <div class="card">
+                    <h3>Notification Preferences</h3>
+                    <div class="notification-settings">
+                        <label class="setting-item">
+                            <span>
+                                <strong>Email Notifications</strong>
+                                <small>Receive updates about draws and winnings</small>
+                            </span>
+                            <input type="checkbox" checked>
+                        </label>
+                        <label class="setting-item">
+                            <span>
+                                <strong>Draw Reminders</strong>
+                                <small>Get notified before monthly draws</small>
+                            </span>
+                            <input type="checkbox" checked>
+                        </label>
+                        <label class="setting-item">
+                            <span>
+                                <strong>Winner Alerts</strong>
+                                <small>Instant notification when you win</small>
+                            </span>
+                            <input type="checkbox" checked>
+                        </label>
+                        <label class="setting-item">
+                            <span>
+                                <strong>Charity Updates</strong>
+                                <small>News about your supported charities</small>
+                            </span>
+                            <input type="checkbox">
+                        </label>
+                    </div>
+                </div>
+                
+                <!-- Password Change -->
+                <div class="card">
+                    <h3>Change Password</h3>
+                    <form class="settings-form" id="passwordForm">
+                        <div class="form-group">
+                            <label class="form-label">Current Password</label>
+                            <input type="password" class="form-input" id="currentPassword" placeholder="Enter current password">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">New Password</label>
+                            <input type="password" class="form-input" id="newPassword" placeholder="Enter new password">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Confirm New Password</label>
+                            <input type="password" class="form-input" id="confirmPassword" placeholder="Confirm new password">
+                        </div>
+                        <button type="submit" class="btn btn-primary">Update Password</button>
+                    </form>
+                </div>
+            </section>
+        </div>
+    </main>
+    
+    <!-- Scripts -->
+    <script src="js/config.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

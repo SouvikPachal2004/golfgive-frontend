@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Golf Charity Subscription Platform - Track your golf scores, win prizes, and support charities">
+    <title>GolfGive | Play Golf. Win Prizes. Support Charity.</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23667eea'%3E%3Cpath d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z'/%3E%3C/svg%3E">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <a href="index.html" class="nav-logo">
+                <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="20" cy="20" r="18" stroke="url(#grad)" stroke-width="3"/>
+                    <path d="M20 8C13.373 8 8 13.373 8 20s5.373 12 12 12 12-5.373 12-12S26.627 8 20 8zm0 2c5.514 0 10 4.486 10 10s-4.486 10-10 10-10-4.486-10-10 4.486-10 10-10z" fill="url(#grad)"/>
+                    <circle cx="20" cy="16" r="3" fill="url(#grad)"/>
+                    <path d="M17 22h6v2h-6z" fill="url(#grad)"/>
+                    <defs>
+                        <linearGradient id="grad" x1="0" y1="0" x2="40" y2="40">
+                            <stop offset="0%" stop-color="#667eea"/>
+                            <stop offset="100%" stop-color="#764ba2"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <span>GolfGive</span>
+            </a>
+            
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#how-it-works">How It Works</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#prizes">Prizes</a></li>
+                <li><a href="charities.html">Charities</a></li>
+            </ul>
+            
+            <div class="nav-actions">
+                <a href="login.html" class="btn btn-ghost">Login</a>
+                <a href="register.html" class="btn btn-primary">Get Started</a>
+            </div>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-bg">
+            <div class="hero-particles" id="particles"></div>
+        </div>
+        
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/>
+                    </svg>
+                    Trusted by 10,000+ Golfers
+                </div>
+                
+                <h1 class="hero-title">
+                    Play Golf.<br>
+                    <span class="highlight">Win Prizes.</span><br>
+                    Support Charity.
+                </h1>
+                
+                <p class="hero-description">
+                    Join the platform where your passion for golf makes a difference. 
+                    Enter your scores, participate in monthly prize draws, and support 
+                    causes you care about.
+                </p>
+                
+                <div class="hero-actions">
+                    <a href="register.html" class="btn btn-primary btn-lg">
+                        Start Your Journey
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </a>
+                    <a href="#how-it-works" class="btn btn-secondary btn-lg">
+                        Learn More
+                    </a>
+                </div>
+                
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-value">$250K+</div>
+                        <div class="stat-label">Raised for Charity</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">15K+</div>
+                        <div class="stat-label">Active Players</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">500+</div>
+                        <div class="stat-label">Winners</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hero-visual">
+                <div class="hero-card">
+                    <div class="hero-card-header">
+                        <h3 class="hero-card-title">Monthly Prize Draw</h3>
+                        <span class="hero-card-badge">
+                            <span class="live-dot"></span>Live
+                        </span>
+                    </div>
+                    
+                    <div class="prize-pool">
+                        <div class="prize-label">Current Prize Pool</div>
+                        <div class="prize-amount">$45,890</div>
+                        <div class="prize-subtitle">From 3,245 active subscribers</div>
+                    </div>
+                    
+                    <div class="draw-countdown" id="countdown">
+                        <div class="countdown-item">
+                            <div class="countdown-value" id="days">00</div>
+                            <div class="countdown-label">Days</div>
+                        </div>
+                        <div class="countdown-item">
+                            <div class="countdown-value" id="hours">00</div>
+                            <div class="countdown-label">Hours</div>
+                        </div>
+                        <div class="countdown-item">
+                            <div class="countdown-value" id="minutes">00</div>
+                            <div class="countdown-label">Mins</div>
+                        </div>
+                        <div class="countdown-item">
+                            <div class="countdown-value" id="seconds">00</div>
+                            <div class="countdown-label">Secs</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stat badges below the card -->
+                <div class="hero-stat-badges">
+                    <div class="hero-stat-badge badge-charity">
+                        <div class="stat-badge-icon charity">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                            </svg>
+                        </div>
+                        <div class="stat-badge-info">
+                            <div class="stat-badge-label">Charity Impact</div>
+                            <div class="stat-badge-value">$12,450</div>
+                        </div>
+                    </div>
+
+                    <div class="hero-stat-badge badge-winner">
+                        <div class="stat-badge-icon winner">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="8" r="7"/>
+                                <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/>
+                            </svg>
+                        </div>
+                        <div class="stat-badge-info">
+                            <div class="stat-badge-label">Last Winner</div>
+                            <div class="stat-badge-value">$5,000</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="how-it-works" id="how-it-works">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <span class="section-badge">Simple Process</span>
+                <h2 class="section-title">How It Works</h2>
+                <p class="section-subtitle">
+                    Get started in minutes and join thousands of golfers making a difference
+                </p>
+            </div>
+            
+            <div class="steps-grid">
+                <div class="step-card animate-on-scroll">
+                    <span class="step-number">1</span>
+                    <div class="step-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                            <circle cx="8.5" cy="7" r="4"/>
+                            <line x1="20" y1="8" x2="20" y2="14"/>
+                            <line x1="23" y1="11" x2="17" y2="11"/>
+                        </svg>
+                    </div>
+                    <h3 class="step-title">Subscribe</h3>
+                    <p class="step-description">
+                        Choose monthly or yearly plan and select a charity to support with your subscription.
+                    </p>
+                </div>
+                
+                <div class="step-card animate-on-scroll">
+                    <span class="step-number">2</span>
+                    <div class="step-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M12 6v6l4 2"/>
+                        </svg>
+                    </div>
+                    <h3 class="step-title">Enter Scores</h3>
+                    <p class="step-description">
+                        Input your latest 5 golf scores in Stableford format. The system keeps only your most recent entries.
+                    </p>
+                </div>
+                
+                <div class="step-card animate-on-scroll">
+                    <span class="step-number">3</span>
+                    <div class="step-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                            <polyline points="22 4 12 14.01 9 11.01"/>
+                        </svg>
+                    </div>
+                    <h3 class="step-title">Match & Win</h3>
+                    <p class="step-description">
+                        Monthly draws match your scores against winning numbers. Match 3, 4, or 5 to win prizes!
+                    </p>
+                </div>
+                
+                <div class="step-card animate-on-scroll">
+                    <span class="step-number">4</span>
+                    <div class="step-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                        </svg>
+                    </div>
+                    <h3 class="step-title">Give Back</h3>
+                    <p class="step-description">
+                        A portion of every subscription goes to your chosen charity. Play golf, make an impact!
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <span class="section-badge">Platform Features</span>
+                <h2 class="section-title">Everything You Need</h2>
+                <p class="section-subtitle">
+                    A complete platform designed for golfers who want to compete and contribute
+                </p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon gradient">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                            <line x1="16" y1="2" x2="16" y2="6"/>
+                            <line x1="8" y1="2" x2="8" y2="6"/>
+                            <line x1="3" y1="10" x2="21" y2="10"/>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Score Tracking</h3>
+                    <p class="feature-description">
+                        Easily input and manage your golf scores. The system automatically maintains your last 5 scores in Stableford format.
+                    </p>
+                </div>
+                
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon gold">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="8" r="7"/>
+                            <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Monthly Draws</h3>
+                    <p class="feature-description">
+                        Participate in exciting monthly prize draws. Match numbers to win from our growing prize pool.
+                    </p>
+                </div>
+                
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon green">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Secure Platform</h3>
+                    <p class="feature-description">
+                        Your data and payments are protected with enterprise-grade security. Stripe-powered payment processing.
+                    </p>
+                </div>
+                
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon rose">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Charity Support</h3>
+                    <p class="feature-description">
+                        Choose from verified charities and track your contribution. Minimum 10% of your subscription goes to charity.
+                    </p>
+                </div>
+                
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon cyan">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="17 8 12 3 7 8"/>
+                            <line x1="12" y1="3" x2="12" y2="15"/>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Winner Verification</h3>
+                    <p class="feature-description">
+                        Fair and transparent winner verification process. Upload proof of scores and receive verified payouts.
+                    </p>
+                </div>
+                
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon gradient">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="18" y1="20" x2="18" y2="10"/>
+                            <line x1="12" y1="20" x2="12" y2="4"/>
+                            <line x1="6" y1="20" x2="6" y2="14"/>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Analytics Dashboard</h3>
+                    <p class="feature-description">
+                        Track your performance, participation history, and charity impact with detailed analytics.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Prize Pool Section -->
+    <section class="prize-section" id="prizes">
+        <div class="container">
+            <div class="prize-content">
+                <div class="prize-info animate-on-scroll">
+                    <span class="section-badge">Prize Distribution</span>
+                    <h2 class="prize-title">Monthly Prize Pools</h2>
+                    <p class="prize-text">
+                        A portion of every subscription contributes to our prize pool. The more members we have, 
+                        the bigger the prizes. Match your scores to win!
+                    </p>
+                    
+                    <div class="prize-tiers">
+                        <div class="prize-tier">
+                            <div class="tier-badge gold">5</div>
+                            <div class="tier-info">
+                                <h4 class="tier-name">5-Number Match</h4>
+                                <p class="tier-description">Jackpot Prize - Rollovers if unclaimed</p>
+                            </div>
+                            <div class="tier-percentage">40%</div>
+                        </div>
+                        
+                        <div class="prize-tier">
+                            <div class="tier-badge silver">4</div>
+                            <div class="tier-info">
+                                <h4 class="tier-name">4-Number Match</h4>
+                                <p class="tier-description">Secondary Prize Pool</p>
+                            </div>
+                            <div class="tier-percentage">35%</div>
+                        </div>
+                        
+                        <div class="prize-tier">
+                            <div class="tier-badge bronze">3</div>
+                            <div class="tier-info">
+                                <h4 class="tier-name">3-Number Match</h4>
+                                <p class="tier-description">Consolation Prize Pool</p>
+                            </div>
+                            <div class="tier-percentage">25%</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="prize-visual animate-on-scroll">
+                    <div class="prize-circle">
+                        <div class="prize-ring outer"></div>
+                        <div class="prize-ring middle"></div>
+                        <div class="prize-ring inner"></div>
+                        <div class="prize-center">
+                            <div class="prize-center-label">Total Pool</div>
+                            <div class="prize-center-value">$45K</div>
+                            <div class="prize-center-subtitle">This Month</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Charity Section -->
+    <section class="charity-section" id="charities">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <span class="section-badge">Making Impact</span>
+                <h2 class="section-title">Featured Charities</h2>
+                <p class="section-subtitle">
+                    Choose from our verified charity partners and make a difference with every subscription
+                </p>
+            </div>
+            
+            <div class="charity-grid">
+                <div class="charity-card animate-on-scroll">
+                    <div class="charity-image">🏥</div>
+                    <div class="charity-content">
+                        <h3 class="charity-name">Children's Health Foundation</h3>
+                        <span class="charity-cause">Healthcare</span>
+                        <p class="charity-description">
+                            Supporting pediatric care and research for children facing health challenges.
+                        </p>
+                        <div class="charity-stats">
+                            <div class="charity-stat">
+                                <div class="charity-stat-value">$85,000</div>
+                                <div class="charity-stat-label">Raised</div>
+                            </div>
+                            <div class="charity-stat">
+                                <div class="charity-stat-value">1,200+</div>
+                                <div class="charity-stat-label">Supporters</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="charity-card animate-on-scroll">
+                    <div class="charity-image">🌳</div>
+                    <div class="charity-content">
+                        <h3 class="charity-name">Green Earth Initiative</h3>
+                        <span class="charity-cause">Environment</span>
+                        <p class="charity-description">
+                            Planting trees and protecting natural habitats for future generations.
+                        </p>
+                        <div class="charity-stats">
+                            <div class="charity-stat">
+                                <div class="charity-stat-value">$62,000</div>
+                                <div class="charity-stat-label">Raised</div>
+                            </div>
+                            <div class="charity-stat">
+                                <div class="charity-stat-value">950+</div>
+                                <div class="charity-stat-label">Supporters</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="charity-card animate-on-scroll">
+                    <div class="charity-image">🎓</div>
+                    <div class="charity-content">
+                        <h3 class="charity-name">Education for All</h3>
+                        <span class="charity-cause">Education</span>
+                        <p class="charity-description">
+                            Providing educational opportunities to underprivileged children worldwide.
+                        </p>
+                        <div class="charity-stats">
+                            <div class="charity-stat">
+                                <div class="charity-stat-value">$48,000</div>
+                                <div class="charity-stat-label">Raised</div>
+                            </div>
+                            <div class="charity-stat">
+                                <div class="charity-stat-value">800+</div>
+                                <div class="charity-stat-label">Supporters</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-5">
+                <a href="charities.html" class="btn btn-secondary">
+                    View All Charities
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <span class="section-badge">Testimonials</span>
+                <h2 class="section-title">What Our Members Say</h2>
+                <p class="section-subtitle">
+                    Join thousands of happy golfers who are playing with purpose
+                </p>
+            </div>
+            
+            <div class="testimonials-slider">
+                <div class="testimonial-card">
+                    <p class="testimonial-content">
+                        "I've been a member for 6 months now. Not only have I won twice, but I've also 
+                        contributed to my favorite charity. It's the perfect combination of fun and giving back."
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">JM</div>
+                        <div class="testimonial-info">
+                            <h4>James Mitchell</h4>
+                            <p>Member since 2024</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <p class="testimonial-content">
+                        "The platform is so easy to use. I love tracking my scores and seeing the prize pool 
+                        grow each month. Plus, knowing part of my subscription helps others makes it even better."
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">SK</div>
+                        <div class="testimonial-info">
+                            <h4>Sarah Kennedy</h4>
+                            <p>Member since 2024</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <p class="testimonial-content">
+                        "As someone who plays weekly, this platform adds an extra layer of excitement to my game. 
+                        The monthly draws are thrilling, and the charity aspect makes me feel good about participating."
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">RP</div>
+                        <div class="testimonial-info">
+                            <h4>Robert Palmer</h4>
+                            <p>Member since 2023</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <p class="testimonial-content">
+                        "Fantastic concept! I chose to support the environmental charity and seeing the 
+                        collective impact we make as a community is inspiring. Highly recommend to all golfers."
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">ET</div>
+                        <div class="testimonial-info">
+                            <h4>Emily Thompson</h4>
+                            <p>Member since 2024</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="cta-bg"></div>
+        <div class="container">
+            <div class="cta-content animate-on-scroll">
+                <h2 class="cta-title">Ready to Play with Purpose?</h2>
+                <p class="cta-text">
+                    Join thousands of golfers competing for prizes while making a real difference 
+                    in the world. Your subscription supports charities and gives you a chance to win big.
+                </p>
+                <div class="cta-actions">
+                    <a href="register.html" class="btn btn-primary btn-lg">
+                        Start Your Subscription
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </a>
+                    <a href="#how-it-works" class="btn btn-secondary btn-lg">
+                        Learn How It Works
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="nav-logo">
+                        <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="20" cy="20" r="18" stroke="url(#grad2)" stroke-width="3"/>
+                            <path d="M20 8C13.373 8 8 13.373 8 20s5.373 12 12 12 12-5.373 12-12S26.627 8 20 8zm0 2c5.514 0 10 4.486 10 10s-4.486 10-10 10-10-4.486-10-10 4.486-10 10-10z" fill="url(#grad2)"/>
+                            <circle cx="20" cy="16" r="3" fill="url(#grad2)"/>
+                            <path d="M17 22h6v2h-6z" fill="url(#grad2)"/>
+                            <defs>
+                                <linearGradient id="grad2" x1="0" y1="0" x2="40" y2="40">
+                                    <stop offset="0%" stop-color="#667eea"/>
+                                    <stop offset="100%" stop-color="#764ba2"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                        <span>GolfGive</span>
+                    </a>
+                    <p>
+                        The platform where your passion for golf makes a difference. 
+                        Play, win, and support causes you care about.
+                    </p>
+                    <div class="footer-social">
+                        <a href="#" aria-label="Facebook">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+                            </svg>
+                        </a>
+                        <a href="#" aria-label="Twitter">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/>
+                            </svg>
+                        </a>
+                        <a href="#" aria-label="Instagram">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                            </svg>
+                        </a>
+                        <a href="#" aria-label="LinkedIn">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+                                <rect x="2" y="9" width="4" height="12"/>
+                                <circle cx="4" cy="4" r="2"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Platform</h4>
+                    <ul class="footer-links">
+                        <li><a href="#how-it-works">How It Works</a></li>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#prizes">Prizes</a></li>
+                        <li><a href="charities.html">Charities</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Account</h4>
+                    <ul class="footer-links">
+                        <li><a href="login.html">Login</a></li>
+                        <li><a href="register.html">Register</a></li>
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                        <li><a href="subscription.html">Subscription</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Support</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 GolfGive. All rights reserved.</p>
+                <div class="footer-legal">
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/config.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
